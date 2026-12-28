@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADAMCOVÁ – účetnictví, daňové poradenství a mzdová agenda. Profesionální péče o vaše finance od roku 1998.">
+  <meta name="theme-color" content="#10263f">
+  <title>ADAMCOVÁ | Účetnictví, daně a mzdy</title>
+  <style>
+    :root{--navy:#10263f;--navy2:#193b59;--blue:#477da5;--gold:#c8a96e;--ink:#17283a;--muted:#667587;--paper:#f6f7f8;--line:#e4e9ee;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--gold),#e6d3ad,var(--blue))}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,38,63,.08)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:27px;letter-spacing:-1.6px;font-weight:300;color:var(--navy)}.brand span{color:var(--blue)}
+    .brand small{display:block;font-size:9px;letter-spacing:3px;font-weight:700;color:#8290a0;margin-top:-5px}
+    nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600;color:#526174}
+    nav a{transition:.2s}nav a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:13px 20px;background:var(--navy);color:white;font-size:13px;font-weight:650;transition:.25s;border:1px solid var(--navy)}
+    .nav-cta:hover,.btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:570px;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.02)}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(71,125,165,.32),transparent 70%);right:13%;bottom:-100px}
+    .hero-inner{position:relative;z-index:1;max-width:760px;padding:100px 0}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:#d8c49c;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;font-weight:700}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(42px,6.3vw,76px);line-height:1.08;letter-spacing:-2.8px;font-weight:350;margin:26px 0 22px}
+    h1 em{font-style:normal;color:#d8c49c}
+    .hero p{font-size:17px;color:#d2dbe4;max-width:580px;margin:0 0 34px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.outline{background:transparent;border-color:rgba(255,255,255,.45)}
+    .hero-note{margin-top:58px;color:#aab8c6;font-size:12px;letter-spacing:.5px}
+    .hero-note strong{color:#fff;font-size:15px;margin-right:8px}
+    section{padding:100px 0}.section-head{max-width:650px;margin-bottom:48px}.kicker{color:var(--blue);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;font-weight:750}
+    h2{font-size:clamp(32px,4vw,48px);line-height:1.16;letter-spacing:-1.6px;font-weight:400;color:var(--navy);margin:13px 0 16px}
+    .lead{font-size:16px;color:var(--muted);margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .intro-panel{background:var(--paper);padding:48px;position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+    .intro-panel:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--gold)}
+    .big-year{font-size:76px;letter-spacing:-4px;color:var(--navy);font-weight:300;line-height:1}.intro-panel p{max-width:390px;color:var(--muted);margin:20px 0 0}
+    .services{background:var(--paper)}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:white;border:1px solid var(--line);padding:32px 28px;min-height:250px;transition:.25s}
+    .service:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,38,63,.08);border-color:#c8d4df}
+    .service-icon{width:46px;height:46px;border:1px solid #d6e0e8;color:var(--blue);display:grid;place-items:center;border-radius:50%;font-size:20px}
+    .service h3{font-size:20px;font-weight:550;color:var(--navy);margin:24px 0 8px}.service p{font-size:14px;color:var(--muted);margin:0}
+    .promise{background:var(--navy);color:white}.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .promise h2{color:#fff}.promise .lead{color:#c3cfda}.promise-list{display:grid;gap:20px}
+    .promise-item{display:flex;gap:17px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:18px}
+    .check{color:var(--gold);font-size:19px}.promise-item strong{display:block;font-size:15px}.promise-item span:last-child{font-size:13px;color:#b9c6d1}
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .person{border:1px solid var(--line);padding:27px 20px;background:white;min-height:185px}
+    .avatar{width:48px;height:48px;display:grid;place-items:center;background:#edf2f6;color:var(--navy);border-radius:50%;font-weight:700;letter-spacing:.5px}
+    .person h3{font-size:16px;margin:17px 0 4px;color:var(--navy);font-weight:600}.person p{font-size:12px;color:var(--muted);margin:0}
+    .person-contact{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+    .person-contact div{min-width:0}
+    .person-contact span{display:block;color:#8793a0;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+    .person-contact a{display:block;color:var(--blue);font-size:12px;overflow-wrap:anywhere}
+    .person-contact a:hover{text-decoration:underline}
+    .team-note{font-size:12px;color:#8793a0;margin-top:22px}
+    .contact{background:var(--paper)}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px}
+    .contact-card{background:var(--navy);color:white;padding:38px}.contact-card h3{font-size:22px;font-weight:400;margin:0 0 24px}
+    .contact-line{padding:15px 0;border-top:1px solid rgba(255,255,255,.16)}.contact-line small{display:block;color:#aebdca;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.contact-line strong{font-size:15px;font-weight:500}
+    .form{background:white;border:1px solid var(--line);padding:38px}.form h3{margin:0 0 22px;font-weight:450;font-size:23px;color:var(--navy)}
+    label{display:block;font-size:12px;font-weight:650;color:#536477;margin:14px 0 6px}input,textarea{width:100%;border:1px solid #dce3e9;background:#fbfcfd;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);border-radius:3px;outline:none}
+    input:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:115px;resize:vertical}.form small{display:block;color:#8a96a2;font-size:11px;margin:12px 0}
+    footer{background:#0b1c2e;color:#aab8c5;padding:30px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot b{color:#fff;font-weight:500}
+    .fade{animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @media(max-width:850px){nav{display:none;position:absolute;top:82px;left:0;right:0;background:#fff;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.intro-grid,.promise-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.service-grid{grid-template-columns:1fr 1fr}.team-grid{grid-template-columns:1fr 1fr}.hero{min-height:520px}}
+    @media(max-width:540px){.container{width:min(100% - 32px,1160px)}.nav{height:72px}.brand{font-size:24px}.hero-inner{padding:78px 0}.hero p{font-size:15px}.hero-note{margin-top:42px}section{padding:72px 0}.service-grid,.team-grid{grid-template-columns:1fr}.service{min-height:0}.intro-panel{padding:32px;min-height:270px}.big-year{font-size:62px}.contact-card,.form{padding:27px}.foot{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#domu">Adamcová<span>.com</span><small>ÚČETNICTVÍ · DANĚ · MZDY</small></a>
+    <nav id="navigation"><a href="#domu">Domů</a><a href="#o-nas">O nás</a><a href="#sluzby">Služby</a><a href="#tym">Náš tým</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="nav-cta" href="#kontakt">Kontaktujte nás&nbsp; ↗</a>
+    <button class="menu" aria-label="Otevřít navigaci" onclick="document.getElementById('navigation').classList.toggle('open')">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="domu">
+    <div class="container"><div class="hero-inner fade">
+      <div class="eyebrow">Účetní kancelář · Frýdek-Místek</div>
+      <h1>Účetnictví a daně<br><em>s jistotou a přehledem.</em></h1>
+      <p>Poskytujeme účetní, daňové a mzdové služby podnikatelům a společnostem. Stavíme na dlouholetých zkušenostech, odborném přístupu a srozumitelné komunikaci.</p>
+      <div class="hero-actions"><a class="btn gold" href="#sluzby">Objevte naše služby&nbsp; →</a><a class="btn outline" href="#kontakt">Spojte se s námi</a></div>
+      <div class="hero-note"><strong>Zkušenosti od roku 1998</strong> odborný přístup a dlouhodobá spolupráce</div>
+    </div></div>
+  </section>
+
+  <section id="o-nas">
+    <div class="container intro-grid">
+      <div><div class="kicker">O společnosti</div><h2>Odborné zázemí pro vaše účetnictví a daně.</h2>
+        <p class="lead">Od roku 1998 poskytujeme služby v oblasti účetnictví a daňového poradenství. Spolupracujeme s malými, středními i většími podnikatelskými subjekty. Zajišťujeme vedení účetnictví, zpracování mzdové agendy a odbornou podporu v daňových záležitostech.</p>
+      </div>
+      <div class="intro-panel"><div><div class="big-year">1998</div><div class="kicker">Rok, kdy začal náš příběh</div></div><p>Klientům poskytujeme podporu při jednání se správcem daně a pomáháme jim orientovat se v účetních a daňových povinnostech. Důraz klademe na pečlivost, důvěru a dlouhodobou spolupráci.</p></div>
+    </div>
+  </section>
+
+  <section class="services" id="sluzby">
+    <div class="container"><div class="section-head"><div class="kicker">Co pro vás zajistíme</div><h2>Účetní a daňové služby pro podnikatele.</h2><p class="lead">Zajišťujeme odborné zpracování účetní a mzdové agendy a podporu v daňové oblasti podle potřeb vašeho podnikání.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-icon">▤</div><h3>Vedení účetnictví</h3><p>Kompletní zpracování účetnictví pro podnikatele a společnosti. Přehledně, pečlivě a v souladu s platnými povinnostmi.</p></article>
+        <article class="service"><div class="service-icon">⌁</div><h3>Daňové poradenství</h3><p>Odborná pomoc v daňové oblasti, daňová přiznání a zastupování klientů při jednání se správcem daně.</p></article>
+        <article class="service"><div class="service-icon">◷</div><h3>Zpracování mezd</h3><p>Mzdová agenda a související administrativní činnosti pro zaměstnavatele.</p></article>
+        <article class="service"><div class="service-icon">⌂</div><h3>Daňový dohled</h3><p>Podpora při plnění daňových povinností a orientaci v komunikaci s finančními úřady.</p></article>
+        <article class="service"><div class="service-icon">◎</div><h3>Podpora podnikatelů</h3><p>Spolupráce s malými, středními i většími podnikatelskými subjekty podle jejich potřeb.</p></article>
+        <article class="service"><div class="service-icon">＋</div><h3>Individuální přístup</h3><p>Nejprve poznáme vaše potřeby a následně nastavíme spolupráci, která vám bude dávat smysl.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise">
+    <div class="container promise-grid">
+      <div><div class="kicker">Proč Adamcová</div><h2>Spolehlivý partner pro účetnictví a daně.</h2><p class="lead">Naším cílem je poskytovat kvalitní a přehledné služby, které vám pomohou plnit účetní a daňové povinnosti a věnovat se vašemu podnikání.</p></div>
+      <div class="promise-list">
+        <div class="promise-item"><span class="check">✦</span><div><strong>Zkušenosti od roku 1998</strong><span>Dlouhodobá praxe v účetnictví a daňovém poradenství.</span></div></div>
+        <div class="promise-item"><span class="check">✦</span><div><strong>Komplexní servis</strong><span>Účetnictví, daně i mzdová agenda na jednom místě.</span></div></div>
+        <div class="promise-item"><span class="check">✦</span><div><strong>Osobní spolupráce</strong><span>Individuální přístup a srozumitelná komunikace.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tym">
+    <div class="container"><div class="section-head"><div class="kicker">Náš tým</div><h2>Odborný tým pro každodenní účetní a mzdovou agendu.</h2><p class="lead">Náš tým zajišťuje zpracování účetní a mzdové agendy a související administrativní podporu.</p></div>
+      <div class="team-grid">
+        <article class="person"><div class="avatar">LH</div><h3>Lenka Havlasová</h3><p>Členka týmu</p><div class="person-contact"><div><span>Telefon</span><a href="tel:+420773758405">773 758 405</a></div><div><span>E-mail</span><a href="mailto:havlasova@adamcova.com">havlasova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">LCH</div><h3>Lucie Chybová</h3><p>Členka týmu</p><div class="person-contact"><div><span>Telefon</span><a href="tel:+420603244354">603 244 354</a></div><div><span>E-mail</span><a href="mailto:chybova@adamcova.com">chybova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">PF</div><h3>Petra Foltínová</h3><p>Členka týmu</p><div class="person-contact"><div><span>Telefon</span><a href="tel:+420777454267">777 454 267</a></div><div><span>E-mail</span><a href="mailto:foltinova@adamcova.com">foltinova@adamcova.com</a></div></div></article>
+        <article class="person"><div class="avatar">AL</div><h3>Anna Lizáková</h3><p>Mzdové účetnictví</p><div class="person-contact"><div><span>Telefon</span><a href="tel:+420773758406">773 758 406</a></div><div><span>E-mail</span><a href="mailto:anicka@adamcova.com">anicka@adamcova.com</a></div></div></article>
+      </div>
+      <p class="team-note">Telefonní čísla můžete otevřít klepnutím a rovnou zavolat. E-mailové odkazy otevřou novou zprávu ve vaší e-mailové aplikaci.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="container"><div class="section-head"><div class="kicker">Jsme vám k dispozici</div><h2>Kontaktujte naši kancelář.</h2><p class="lead">Pro informace o našich službách nebo sjednání úvodní konzultace nás kontaktujte prostřednictvím formuláře či e-mailu.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Kontaktní informace</h3>
+          <div class="contact-line"><small>Kontaktní osoba</small><strong>Soňa Adamcová</strong></div>
+          <div class="contact-line"><small>Telefon</small><strong><a href="tel:+420606114787">606 114 787</a></strong></div>
+          <div class="contact-line"><small>Daňový poradce</small><strong>Číslo 3743</strong></div>
+          <div class="contact-line"><small>Kancelář</small><strong>Starobělská 1937/4</strong></div>
+          <div class="contact-line"><small>E-mail</small><strong><a href="mailto:sona@adamcova.com">sona@adamcova.com</a></strong></div>
+        </div>
+        <form class="form" onsubmit="return sendContactEmail(event)">
+          <h3>Napište nám</h3>
+          <label for="name">Vaše jméno</label><input id="name" name="name" placeholder="Jméno a příjmení" required>
+          <label for="email">Váš e-mail</label><input id="email" name="email" type="email" placeholder="vas@email.cz" required>
+          <label for="subject">Předmět</label><input id="subject" name="subject" placeholder="S čím vám můžeme pomoci?">
+          <label for="message">Vaše zpráva</label><textarea id="message" name="message" placeholder="Napište nám..." required></textarea>
+          <small>Po odeslání se otevře vaše e-mailová aplikace s připravenou zprávou pro kancelář na sona@adamcova.com. Zprávu ještě potvrdíte kliknutím na Odeslat.</small>
+          <button class="btn" type="submit">Odeslat zprávu&nbsp; →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container foot"><div><b>ADAMCOVÁ.com</b> · Účetnictví, daně a mzdy</div><div>© <span id="year"></span> Adamcová · Všechna práva vyhrazena</div></div></footer>
+<script>
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navigation').classList.remove('open')));
+
+  function sendContactEmail(event){
+    event.preventDefault();
+    const form=event.currentTarget;
+    if(!form.reportValidity()) return false;
+    const name=document.getElementById('name').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const subject=document.getElementById('subject').value.trim() || 'Zpráva z webu ADAMCOVÁ';
+    const message=document.getElementById('message').value.trim();
+    const body=[
+      'Dobrý den,',
+      '',
+      message,
+      '',
+      '---',
+      'Jméno: '+name,
+      'E-mail pro odpověď: '+email
+    ].join('\\n');
+    const mailto='mailto:sona@adamcova.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    window.location.href=mailto;
+    return false;
+  }
+</script>
+</body>
+</html>
